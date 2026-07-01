@@ -1,0 +1,23 @@
+---
+description: Generic Playwright testing patterns for accessible, isolated tests
+globs: ["**/*.spec.ts", "**/*.spec.tsx", "**/*.e2e.ts"]
+alwaysApply: false
+---
+
+# Testing Patterns (Playwright)
+
+- **Locators:** Use `page.getByRole` or `page.getByLabel`. Avoid class-based CSS selectors or deep DOM paths.
+- **Accessibility:** Every new interactive component should include an `aria-label` or `title`.
+- **Organization:** Wrap logical journey steps in `test.step()`. For journeys over 50 lines, use descriptive steps.
+- **Data isolation:** When using shared seeded data, append a unique suffix to created items (for example `${testInfo.testId}`) to prevent race conditions.
+- **Verification:** After modifying a test, run it in the terminal before concluding the task.
+- Use the project's package manager and test runner commands when present.
+
+## Example
+
+```typescript
+await test.step('Create item', async () => {
+  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByLabel('Name').fill(`Item ${testInfo.testId}`);
+});
+```
