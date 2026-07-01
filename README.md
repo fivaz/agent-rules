@@ -31,8 +31,9 @@ Re-paste after editing `user-rules.md` or when setting up a new machine. User Ru
 
 **Option B — Local symlink (this machine only)**
 
+inside your project
 ```bash
-~/dotfiles/cursor/scripts/link-rules-to-project.sh /path/to/your/project
+~/dotfiles/cursor/scripts/link-rules-to-project.sh "$(pwd)"
 ```
 
 ### 3. Skills (already on this machine)
